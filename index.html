@@ -5,29 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="情報セキュリティ研修用の体験ページです。何も登録・送信されません。">
-<title>冬のボーナス診断</title>
+<title>メッセージ</title>
 <style>
   :root { --pink:#D95D84; --navy:#262A45; --red:#C8102E; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; font-family: "BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Yu Gothic UI",sans-serif; }
-  body { background:#FFF6F0; color:var(--navy); overflow-x:hidden; }
+  body { background:#E9EDF3; color:var(--navy); overflow-x:hidden; }
   .stage { display:none; min-height:100vh; }
   .stage.on { display:block; }
-  .demo { position:fixed; right:10px; bottom:6px; font-size:11px; color:rgba(120,120,120,.55); z-index:99; pointer-events:none; }
+  .demo { position:fixed; right:10px; bottom:6px; font-size:11px; color:rgba(90,90,90,.55); z-index:99; pointer-events:none; }
 
-  /* ---- 0: 釣りページ ---- */
-  #s0 { background: radial-gradient(circle at 30% 20%, #FFE3EC 0, #FFF6F0 55%); }
-  .lure { max-width:720px; margin:0 auto; padding:56px 20px; text-align:center; }
-  .tag { display:inline-block; background:var(--pink); color:#fff; padding:6px 16px; border-radius:99px; font-weight:700; font-size:15px; }
-  .lure h1 { font-size:44px; margin:22px 0 8px; line-height:1.25; }
-  .lure p { font-size:19px; color:#555; margin:6px 0; }
-  .gift { font-size:110px; margin:18px 0 6px; animation: bob 1.6s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-10px) rotate(-4deg);} }
-  .cta { margin-top:22px; font-size:26px; font-weight:700; color:#fff; background:linear-gradient(180deg,#F07AA0,#D95D84);
-         border:0; border-radius:18px; padding:20px 46px; cursor:pointer; box-shadow:0 8px 0 #A93E62, 0 14px 30px rgba(217,93,132,.35); }
-  .cta:active { transform: translateY(6px); box-shadow:0 2px 0 #A93E62; }
-  .small { font-size:13px; color:#999; margin-top:18px; }
-  .stars { color:#F2B33D; font-size:22px; letter-spacing:3px; }
+  /* ---- 0: チャット画面 ---- */
+  #s0 { background:#E9EDF3; }
+  .intro { max-width:640px; margin:0 auto; padding:20px 14px 70px; }
+  .peek { text-align:center; color:#6b7180; font-size:18px; margin:14px 0 20px; animation: fadein .6s ease; }
+  @keyframes fadein { from { opacity:0; transform: translateY(-6px);} }
+  .chatwin { background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(38,42,69,.14); overflow:hidden; }
+  .chead { background:var(--navy); color:#fff; padding:13px 16px; display:flex; align-items:center; gap:10px; }
+  .chead .dot { width:10px; height:10px; border-radius:50%; background:#49d17a; }
+  .chead b { font-size:17px; } .chead span { color:#aeb3c6; font-size:13px; margin-left:auto; }
+  .cbody { padding:16px; background:#F3F5F9; min-height:320px; }
+  .msg { display:flex; gap:10px; margin-bottom:16px; }
+  .ava { width:40px; height:40px; border-radius:50%; background:var(--pink); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex:0 0 40px; }
+  .ava.k { background:#2F6FE0; }
+  .bub { background:#fff; border-radius:4px 14px 14px 14px; padding:11px 14px; box-shadow:0 2px 6px rgba(0,0,0,.06); max-width:85%; }
+  .who { font-size:13px; color:#8a90a2; margin-bottom:3px; }
+  .bub p { margin:3px 0; font-size:15px; line-height:1.6; }
+  .time { font-size:11px; color:#aaa; margin-top:4px; }
+  .new { animation: pop .35s ease; }
+  @keyframes pop { from { opacity:0; transform: scale(.96) translateY(8px);} }
+  .urgent { border-left:4px solid var(--red); }
+  .urgent .tagx { display:inline-block; background:var(--red); color:#fff; font-size:12px; font-weight:700; padding:2px 8px; border-radius:4px; margin-bottom:4px; }
+  .link { display:block; margin-top:10px; text-align:center; background:linear-gradient(180deg,#3a86ff,#2F6FE0); color:#fff; text-decoration:none; font-weight:700; font-size:16px; padding:13px; border-radius:10px; box-shadow:0 4px 0 #1f4fb0; cursor:pointer; }
+  .link:active { transform: translateY(3px); box-shadow:0 1px 0 #1f4fb0; }
+  .toast { position:fixed; left:50%; top:16px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 20px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.25); font-weight:700; display:flex; align-items:center; gap:10px; z-index:40; }
+  .toast .b { background:var(--red); border-radius:50%; width:22px; height:22px; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .toast.hide { display:none; }
 
   /* ---- 1: 読み込み ---- */
   #s1 { background:#fff; display:none; align-items:center; justify-content:center; flex-direction:column; }
@@ -50,8 +63,8 @@
   .money .y { font-size:64px; font-weight:800; color:#ff3b3b; }
   .money .lbl { color:#ffb3b3; font-size:16px; }
   .timer { font-size:34px; font-weight:800; color:#ffd400; font-variant-numeric: tabular-nums; }
-  table.dev { width:100%; max-width:640px; margin:14px auto; border-collapse:collapse; font-size:16px; }
-  table.dev th, table.dev td { border:1px solid #444; padding:6px 12px; text-align:left; }
+  table.dev { width:100%; max-width:640px; margin:22px auto; border-collapse:collapse; font-size:17px; }
+  table.dev th, table.dev td { border:1px solid #444; padding:9px 12px; text-align:left; }
   table.dev th { width:38%; color:#ffb3b3; background:#160000; font-weight:700; }
   table.dev td { color:#fff; font-family: Consolas, "BIZ UDGothic", monospace; }
   .rec { color:#ff3b3b; font-weight:700; animation: blink 1s steps(2) infinite; }
@@ -61,16 +74,16 @@
   .btns button { font-size:18px; padding:14px 22px; border-radius:8px; cursor:pointer; font-weight:700; }
   .pay { background:#ffd400; color:#000; border:0; }
   .quit { background:transparent; color:#aaa; border:1px solid #666; }
-  .pop { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:50; }
+  .pop { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:50; padding:16px; }
   .pop.on { display:flex; }
-  .pop .box { background:#fff; color:#111; max-width:480px; width:90%; border-radius:12px; padding:24px; border-top:8px solid var(--red); }
+  .pop .box { background:#fff; color:#111; max-width:480px; width:100%; border-radius:12px; padding:24px; border-top:8px solid var(--red); }
   .pop h3 { margin:0 0 10px; color:var(--red); font-size:22px; }
   .pop p { font-size:17px; line-height:1.7; margin:6px 0; }
   .pop button { margin-top:14px; width:100%; font-size:17px; padding:12px; border:0; border-radius:8px; background:var(--navy); color:#fff; cursor:pointer; }
 
   /* ---- 3: 種明かし ---- */
   #s3 { background:#FFF6F0; }
-  .reveal { max-width:980px; margin:0 auto; padding:40px 20px 60px; }
+  .reveal { max-width:1200px; margin:0 auto; padding:40px 20px 60px; }
   .ok { text-align:center; }
   .ok .mark { font-size:84px; }
   .ok h1 { font-size:40px; margin:6px 0; }
@@ -78,7 +91,6 @@
   .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:28px; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-  .reveal { max-width:1200px !important; }
   .card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 6px 18px rgba(38,42,69,.10); border-top:8px solid var(--pink); }
   .card .n { display:inline-block; width:36px; height:36px; line-height:36px; text-align:center; border-radius:50%; background:var(--pink); color:#fff; font-weight:800; }
   .card h2 { font-size:22px; margin:10px 0 8px; }
@@ -86,60 +98,96 @@
   .card.g { border-top-color:#2E9E6B; } .card.g .n { background:#2E9E6B; }
   .card.b { border-top-color:#2F6FE0; } .card.b .n { background:#2F6FE0; }
   .card.y { border-top-color:#E0A100; } .card.y .n { background:#E0A100; }
-  .callbox { margin-top:24px; background:var(--navy); color:#fff; border-radius:16px; padding:20px 24px; display:flex; gap:28px; flex-wrap:wrap; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .toquiz { display:block; margin:28px auto 0; background:var(--navy); color:#fff; border:0; border-radius:14px; font-size:22px; font-weight:700; padding:18px 40px; cursor:pointer; box-shadow:0 6px 0 #14172b; }
+  .toquiz:active { transform:translateY(4px); box-shadow:0 2px 0 #14172b; }
+
+  /* ---- 4: 研修テスト ---- */
+  #s4 { background:#FFF6F0; }
+  .quiz { max-width:760px; margin:0 auto; padding:34px 18px 70px; }
+  .quiz h1 { font-size:34px; text-align:center; margin:0 0 6px; }
+  .quiz .lead { text-align:center; color:#666; font-size:17px; margin-bottom:22px; }
+  .prog { text-align:center; color:var(--pink); font-weight:700; margin-bottom:10px; }
+  .q { background:#fff; border-radius:18px; box-shadow:0 6px 18px rgba(38,42,69,.10); padding:24px; }
+  .q .qt { font-size:22px; font-weight:800; margin-bottom:16px; line-height:1.5; }
+  .opt { display:block; width:100%; text-align:left; font-size:18px; padding:16px 18px; margin:10px 0; border:2px solid #e3e5ee; border-radius:12px; background:#fff; cursor:pointer; line-height:1.5; }
+  .opt:hover { border-color:var(--pink); }
+  .opt.correct { border-color:#2E9E6B; background:#E3F5EC; }
+  .opt.wrong { border-color:var(--red); background:#FDE6E6; }
+  .opt:disabled { cursor:default; }
+  .fb { margin-top:14px; font-size:16px; line-height:1.7; padding:14px; border-radius:10px; display:none; }
+  .fb.on { display:block; }
+  .fb.good { background:#E3F5EC; color:#1c6b47; } .fb.bad { background:#FDE6E6; color:#9a2b2b; }
+  .next { margin-top:16px; width:100%; font-size:19px; font-weight:700; padding:14px; border:0; border-radius:12px; background:var(--navy); color:#fff; cursor:pointer; display:none; }
+  .next.on { display:block; }
+  .result { text-align:center; }
+  .result .score { font-size:72px; font-weight:800; color:var(--pink); }
+  .result h2 { font-size:30px; margin:4px 0; }
+  .result p { font-size:19px; color:#555; }
+  .recap { text-align:left; background:#fff; border-radius:16px; box-shadow:0 6px 18px rgba(38,42,69,.10); padding:22px; margin-top:20px; }
+  .recap h3 { margin:0 0 12px; font-size:20px; color:var(--navy); }
+  .recap li { font-size:17px; line-height:1.9; }
+  .callbox { margin-top:22px; background:var(--navy); color:#fff; border-radius:16px; padding:20px 24px; display:flex; gap:28px; flex-wrap:wrap; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
   .callbox span { color:#FFB3C8; font-size:16px; display:block; font-weight:400; }
-  /* ---- スマホ ---- */
+  .again { display:block; margin:24px auto 0; background:none; border:0; color:#999; font-size:14px; cursor:pointer; text-decoration:underline; }
+
   @media (max-width: 600px) {
-    .lure { padding:36px 16px; }
-    .lure h1 { font-size:34px; }
-    .lure p { font-size:16px; }
-    .gift { font-size:84px; }
-    .cta { font-size:22px; padding:18px 30px; width:100%; }
+    .peek { font-size:16px; }
     .bar { font-size:17px; letter-spacing:0; padding:12px 10px; }
     .wrap { padding:18px 12px 70px; }
-    .big { font-size:27px; }
-    .sub { font-size:14px; }
-    .money { margin:16px auto; padding:12px; }
-    .money .y { font-size:48px; }
-    .timer { font-size:28px; }
-    table.dev { font-size:13px; }
-    table.dev th, table.dev td { padding:6px 8px; }
+    .big { font-size:27px; } .sub { font-size:14px; }
+    .money { margin:16px auto; padding:12px; } .money .y { font-size:48px; } .timer { font-size:28px; }
+    table.dev { font-size:13px; } table.dev th, table.dev td { padding:6px 8px; }
     .warn { font-size:13px; }
-    .btns { flex-direction:column; }
-    .btns button { width:100%; font-size:16px; }
+    .btns { flex-direction:column; } .btns button { width:100%; font-size:16px; }
     .reveal { padding:28px 14px 60px; }
-    .ok .mark { font-size:64px; }
-    .ok h1 { font-size:26px; }
-    .ok p { font-size:16px; }
-    .card h2 { font-size:19px; }
-    .card p { font-size:15px; }
+    .ok .mark { font-size:64px; } .ok h1 { font-size:26px; } .ok p { font-size:16px; }
+    .card h2 { font-size:19px; } .card p { font-size:15px; }
+    .quiz h1 { font-size:26px; } .q .qt { font-size:19px; } .opt { font-size:16px; padding:14px; }
     .callbox { font-size:18px; gap:14px; flex-direction:column; text-align:center; }
   }
-  .again { display:block; margin:24px auto 0; background:none; border:0; color:#999; font-size:14px; cursor:pointer; text-decoration:underline; }
 </style>
 </head>
 <body>
 <div class="demo">研修用デモ（何も送信されません）</div>
 
-<!-- 0: 釣りページ -->
+<!-- 0: チャット -->
 <section id="s0" class="stage on">
-  <div class="lure">
-    <span class="tag">医療スタッフ限定・期間限定</span>
-    <h1>冬のボーナス診断</h1>
-    <p style="font-size:clamp(17px,5vw,24px);font-weight:700;color:#262A45">30秒で、あなたの<br>「予想額」がわかる！</p>
-    <div class="stars">★★★★★</div>
-    <p>すでに <b>12,480人</b> が診断しました</p>
-    <div class="gift">🎁</div>
-    <p>診断した方には <b>カフェ券1,000円分</b> をプレゼント</p>
-    <button class="cta" id="go">無料で診断する ▶</button>
-    <div class="small">※登録不要・完全無料</div>
+  <div class="intro">
+    <div class="peek">おや…？　チャットが1件届いたようです。</div>
+    <div class="chatwin">
+      <div class="chead"><span class="dot"></span><b>さくら会 スタッフ連絡</b><span>オンライン</span></div>
+      <div class="cbody">
+        <div class="msg">
+          <div class="ava k">田</div>
+          <div>
+            <div class="who">田中（本部）</div>
+            <div class="bub"><p>今週もお疲れ様でした！来週もよろしくお願いします🙏</p><div class="time">17:58</div></div>
+          </div>
+        </div>
+        <div class="msg new" id="scam" style="display:none">
+          <div class="ava">経</div>
+          <div>
+            <div class="who">経理　※自動送信</div>
+            <div class="bub urgent">
+              <span class="tagx">重要・期限あり</span>
+              <p><b>【至急】冬季賞与明細の確認について</b></p>
+              <p>お疲れ様です。本日付で冬季賞与の明細を公開しました。下記より <b>12/10（水）まで</b>に各自ご確認ください。</p>
+              <p>期限を過ぎると再発行手数料が発生します。</p>
+              <a class="link" id="chatGo">▶ 賞与明細を確認する</a>
+              <div class="time">17:59</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+  <div class="toast hide" id="toast"><span class="b">1</span> 新着メッセージ</div>
 </section>
 
 <!-- 1: 読み込み -->
 <section id="s1" class="stage">
   <div class="spin"></div>
-  <p>診断中…</p>
+  <p>確認しています…</p>
 </section>
 
 <!-- 2: 請求画面 -->
@@ -190,11 +238,8 @@
       <div class="card b"><span class="n">4</span><h2>閉じて、相談する</h2>
         <p>画面を閉じればおしまいです。閉じられない・不安なときは、ひとりで悩まず相談してください。</p></div>
     </div>
-    <div class="callbox">
-      <div><span>職場のパソコン・スマホで起きたら</span>石黒（本部）</div>
-      <div><span>個人のスマホで困ったら</span>消費者ホットライン 188</div>
-    </div>
-    <button class="again" id="again">最初からもう一度</button>
+    <a class="toquiz" href="https://it-initiative-lang.github.io/kenshu-demo/test/" style="text-decoration:none;text-align:center;max-width:460px">研修テストへ（全4問・1分）▶</a>
+    <div style="text-align:center;color:#888;font-size:14px;margin-top:10px">職場の端末なら 石黒（本部）／個人のスマホなら 消費者ホットライン 188</div>
   </div>
 </section>
 
@@ -208,23 +253,23 @@
   };
   let audio = null, alarmTimer = null, cdTimer = null, revealTimer = null, quitCount = 0;
 
-  function beep(freq, dur, when) {
+  function ensureAudio() { try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  function beep(freq, dur, when, type) {
     if (!audio) return;
     const o = audio.createOscillator(), g = audio.createGain();
-    o.type = 'square'; o.frequency.value = freq;
+    o.type = type || 'square'; o.frequency.value = freq;
     g.gain.setValueAtTime(0.0001, audio.currentTime + when);
     g.gain.exponentialRampToValueAtTime(0.18, audio.currentTime + when + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + when + dur);
     o.connect(g); g.connect(audio.destination);
     o.start(audio.currentTime + when); o.stop(audio.currentTime + when + dur + 0.05);
   }
+  function ding() { beep(880, 0.12, 0, 'sine'); beep(1320, 0.14, 0.12, 'sine'); }  // チャット着信音
   function alarm() {
     for (let i = 0; i < 4; i++) { beep(960, 0.18, i * 0.4); beep(720, 0.18, i * 0.4 + 0.2); }
-    try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) {}  // Android はブルブル
+    try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) {}
   }
-  function stopAll() {
-    clearInterval(alarmTimer); clearInterval(cdTimer); clearTimeout(revealTimer);
-  }
+  function stopAll() { clearInterval(alarmTimer); clearInterval(cdTimer); clearTimeout(revealTimer); }
 
   function osName(ua) {
     if (/Windows NT 10/.test(ua)) return 'Windows 10 / 11';
@@ -237,32 +282,23 @@
   }
   function browserName(ua) {
     if (/Edg\//.test(ua)) return 'Microsoft Edge';
+    if (/CriOS/.test(ua)) return 'Chrome';
     if (/Chrome\//.test(ua)) return 'Google Chrome';
-    if (/Safari\//.test(ua)) return 'Safari';
     if (/Firefox\//.test(ua)) return 'Firefox';
+    if (/Safari\//.test(ua)) return 'Safari';
     return 'ブラウザ';
   }
   async function fillDevice() {
-    const ua = navigator.userAgent;
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
+    const ua = navigator.userAgent, now = new Date(), pad = (n) => String(n).padStart(2, '0');
     const t = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     const rows = [
-      ['登録日時', t],
-      ['ご利用端末', osName(ua)],
-      ['ブラウザ', browserName(ua)],
+      ['登録日時', t], ['ご利用端末', osName(ua)], ['ブラウザ', browserName(ua)],
       ['画面サイズ', `${screen.width} × ${screen.height}`],
       ['接続地域', (tz === 'Asia/Tokyo' || now.getTimezoneOffset() === -540) ? '日本国内' : tz],
-      ['言語設定', navigator.language || ''],
-      ['IPアドレス', '███.███.██.███（記録済み）'],
+      ['言語設定', navigator.language || ''], ['IPアドレス', '███.███.██.███（記録済み）'],
     ];
-    try {
-      if (navigator.getBattery) {
-        const b = await navigator.getBattery();
-        rows.splice(4, 0, ['バッテリー残量', Math.round(b.level * 100) + '%' + (b.charging ? '（充電中）' : '')]);
-      }
-    } catch (e) {}
+    try { if (navigator.getBattery) { const b = await navigator.getBattery(); rows.splice(4, 0, ['バッテリー残量', Math.round(b.level * 100) + '%' + (b.charging ? '（充電中）' : '')]); } } catch (e) {}
     $('dev').innerHTML = rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
     $('mid').textContent = 'SK-' + Math.floor(100000 + Math.random() * 900000);
   }
@@ -274,13 +310,19 @@
       $('cd').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }, 1000);
   }
-  function popup(t, html) {
-    $('popT').textContent = t; $('popB').innerHTML = html; $('pop').classList.add('on');
-    alarm();
-  }
+  function popup(t, html) { $('popT').textContent = t; $('popB').innerHTML = html; $('pop').classList.add('on'); alarm(); }
 
-  $('go').addEventListener('click', async () => {
-    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  // チャット着信演出
+  setTimeout(() => {
+    ensureAudio(); ding();
+    $('scam').style.display = 'flex';
+    $('toast').classList.remove('hide');
+    setTimeout(() => $('toast').classList.add('hide'), 3500);
+  }, 1100);
+
+  async function openBill() {
+    ensureAudio();
+    try { if (audio && audio.state === 'suspended') await audio.resume(); } catch (e) {}
     try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (e) {}
     show('s1');
     await fillDevice();
@@ -288,14 +330,12 @@
       show('s2');
       document.body.classList.add('shake');
       setTimeout(() => document.body.classList.remove('shake'), 1500);
-      alarm();
-      alarmTimer = setInterval(alarm, 6000);
-      startCountdown();
-      // 自動で種明かし：スマホは25秒（怖いまま閉じられないように）、パソコン（研修の投影）は90秒
+      alarm(); alarmTimer = setInterval(alarm, 6000); startCountdown();
       const touch = matchMedia('(pointer: coarse)').matches;
       revealTimer = setTimeout(reveal, touch ? 25000 : 90000);
-    }, 2200);
-  });
+    }, 2000);
+  }
+  $('chatGo').addEventListener('click', openBill);
   $('payBtn').addEventListener('click', () => popup('お支払い方法',
     '<p>コンビニでギフトカードを購入し、裏面の番号をお問い合わせ窓口へお伝えください。</p>' +
     '<p>お問い合わせ窓口：<b>0X0-XXXX-XXXX</b>（研修用の架空の番号）</p>'));
@@ -308,20 +348,11 @@
   });
   $('popX').addEventListener('click', () => $('pop').classList.remove('on'));
 
-  function reveal() {
-    stopAll();
-    $('pop').classList.remove('on');
-    show('s3');
-  }
-  $('again').addEventListener('click', () => {
-    stopAll(); quitCount = 0;
-    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
-    show('s0');
-  });
-  // 講師用：R キーでいつでも種明かし
+  function reveal() { stopAll(); $('pop').classList.remove('on'); show('s3'); }
   document.addEventListener('keydown', (e) => {
     if ((e.key === 'r' || e.key === 'R') && !$('s3').classList.contains('on') && !$('s0').classList.contains('on')) reveal();
   });
+
 })();
 </script>
 </body>
