@@ -30,6 +30,7 @@
   .done h2 { font-size:28px; margin:8px 0; }
   .done p { font-size:17px; color:#555; line-height:1.7; }
   .showans { margin-top:14px; background:none; border:2px solid var(--navy); color:var(--navy); font-size:16px; font-weight:700; border-radius:12px; padding:12px 20px; cursor:pointer; }
+  .another { display:block; margin:26px auto 0; background:none; border:0; color:#888; font-size:14px; text-decoration:underline; cursor:pointer; }
   .ans { display:none; text-align:left; }
   .ans .q .opt2 { border:2px solid #e3e5ee; border-radius:12px; padding:11px 14px; margin:8px 0; font-size:16px; line-height:1.5; }
   .opt2.right { border-color:var(--green); background:#E3F5EC; font-weight:700; }
@@ -67,6 +68,7 @@
     <p>ありがとうございました。<br>答え合わせは研修で行います。</p>
     <button class="showans" id="showAns">答えと対応策を見る</button>
     <div class="ans" id="ans"></div>
+    <button class="another" id="another">このスマホで、別の人が答える</button>
   </div>
 </div>
 <div class="demo">研修用（名前は保存しません）</div>
@@ -106,6 +108,17 @@
     } catch (e) {
       $('err').style.display = 'block'; $('send').disabled = false;
     }
+  });
+
+  // 1台を何人かで使うとき：記録を消して、まっさらな問題に戻す
+  $('another').addEventListener('click', () => {
+    try { localStorage.removeItem(K.storeKey); } catch (e) {}
+    mine = null; picks.fill(null);
+    document.querySelectorAll('input[type=radio]').forEach(x => { x.checked = false; x.parentElement.classList.remove('sel'); });
+    $('send').disabled = true;
+    $('ans').style.display = 'none'; $('ans').innerHTML = ''; $('showAns').style.display = '';
+    $('done').style.display = 'none'; $('form').style.display = 'block';
+    window.scrollTo(0, 0);
   });
 
   $('showAns').addEventListener('click', () => {
