@@ -35,6 +35,16 @@
   .opt2.right { border-color:var(--green); background:#E3F5EC; font-weight:700; }
   .opt2.mine { border-color:var(--red); background:#FDE6E6; }
   .why { background:#F3F5FA; border-radius:10px; padding:12px 14px; font-size:15px; line-height:1.7; margin-top:10px; }
+  .qtag { display:inline-block; margin-left:6px; background:#EEF0F7; color:var(--navy); font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .chats { display:grid; gap:10px; margin:4px 0 12px; }
+  .cbox { border:1px solid #e3e5ee; border-radius:12px; padding:10px 12px; background:#F6F7FB; }
+  .clabel { font-weight:800; color:var(--pink); font-size:15px; margin-bottom:4px; }
+  .cmsg { display:flex; gap:8px; }
+  .cava { width:32px; height:32px; border-radius:50%; background:#8a90a2; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex:0 0 32px; }
+  .cwho { font-size:12px; color:#8a90a2; }
+  .cbub { background:#fff; border-radius:4px 12px 12px 12px; padding:8px 10px; font-size:14px; line-height:1.6; }
+  .clink { color:#2F6FE0; text-decoration:underline; font-size:13px; margin-top:4px; word-break:break-all; }
+  .code { font-family:Consolas,"BIZ UDGothic",monospace; background:#262A45; color:#fff; border-radius:10px; padding:12px 14px; font-size:16px; word-break:break-all; margin:4px 0 12px; }
   .demo { position:fixed; right:10px; bottom:6px; font-size:11px; color:rgba(90,90,90,.55); }
   @media (max-width:520px) { h1 { font-size:25px; } .qt { font-size:17px; } label.opt { font-size:16px; } }
 </style>
@@ -43,8 +53,8 @@
 <div class="wrap">
   <div id="form">
     <span class="tag">研修テスト ・ 全4問</span>
-    <h1>こんなとき、どうする？</h1>
-    <p class="lead">いまの考えのままで大丈夫です。正解・不正解で評価はしません。<br>
+    <h1>あやしいチャット、見極められる？</h1>
+    <p class="lead">送り主・文面・URL・アドレス。どこを見れば見抜けるか、いまの考えのままで答えてください。正解・不正解で評価はしません。<br>
       みんなの答えをまとめて、研修で答え合わせをします。<b>名前は保存しません。</b></p>
     <div id="qs"></div>
     <button class="send" id="send" disabled>回答を送る</button>
@@ -68,7 +78,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   $('qs').innerHTML = K.questions.map((it, qi) => `
-    <div class="q"><div class="qn">第${qi + 1}問</div><div class="qt">${esc(it.q)}</div>
+    <div class="q"><div class="qn">第${qi + 1}問<span class="qtag">${esc(it.tag)}</span></div><div class="qt">${esc(it.q)}</div>
+    ${K.extra(it, esc)}
     ${it.opts.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${esc(o)}</span></label>`).join('')}
     </div>`).join('');
   document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
@@ -79,7 +90,7 @@
 
   function showDone() { $('form').style.display = 'none'; $('done').style.display = 'block'; window.scrollTo(0, 0); }
   let mine = null;
-  try { mine = JSON.parse(localStorage.getItem('kenshu_test_v1') || 'null'); } catch (e) {}
+  try { mine = JSON.parse(localStorage.getItem(K.storeKey) || 'null'); } catch (e) {}
   if (mine) showDone();
 
   $('send').addEventListener('click', async () => {
@@ -90,7 +101,7 @@
       const r = await fetch(K.db, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
       if (!r.ok) throw new Error(r.status);
       mine = picks.slice();
-      try { localStorage.setItem('kenshu_test_v1', JSON.stringify(mine)); } catch (e) {}
+      try { localStorage.setItem(K.storeKey, JSON.stringify(mine)); } catch (e) {}
       showDone();
     } catch (e) {
       $('err').style.display = 'block'; $('send').disabled = false;
@@ -101,7 +112,8 @@
     $('showAns').style.display = 'none';
     $('ans').style.display = 'block';
     $('ans').innerHTML = K.questions.map((it, qi) => `
-      <div class="q"><div class="qn">第${qi + 1}問</div><div class="qt">${esc(it.q)}</div>
+      <div class="q"><div class="qn">第${qi + 1}問<span class="qtag">${esc(it.tag)}</span></div><div class="qt">${esc(it.q)}</div>
+      ${K.extra(it, esc)}
       ${it.opts.map((o, oi) => {
         const cls = oi === it.ans ? 'right' : (mine && mine[qi] === oi ? 'mine' : '');
         const mark = oi === it.ans ? '⭕ ' : (mine && mine[qi] === oi ? 'あなたの回答 → ' : '');

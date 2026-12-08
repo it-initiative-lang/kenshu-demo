@@ -34,6 +34,16 @@
   .show .why { display:block; }
   .rate { display:none; font-size:14px; font-weight:800; color:var(--green); float:right; }
   .show .rate { display:inline; }
+  .qtag { display:inline-block; margin-left:6px; background:#EEF0F7; color:var(--navy); font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .chats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px; }
+  .cbox { border:1px solid #e3e5ee; border-radius:10px; padding:8px 10px; background:#F6F7FB; }
+  .clabel { font-weight:800; color:var(--pink); font-size:14px; }
+  .cmsg { display:flex; gap:6px; }
+  .cava { width:26px; height:26px; border-radius:50%; background:#8a90a2; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex:0 0 26px; }
+  .cwho { font-size:11px; color:#8a90a2; }
+  .cbub { background:#fff; border-radius:4px 10px 10px 10px; padding:6px 8px; font-size:12px; line-height:1.5; }
+  .clink { color:#2F6FE0; text-decoration:underline; font-size:11px; margin-top:3px; word-break:break-all; }
+  .code { font-family:Consolas,"BIZ UDGothic",monospace; background:#262A45; color:#fff; border-radius:8px; padding:9px 12px; font-size:15px; word-break:break-all; margin:0 0 10px; }
   .empty { text-align:center; color:#888; font-size:18px; padding:40px; }
   .foot { margin-top:22px; font-size:13px; color:#888; text-align:center; }
 </style>
@@ -84,8 +94,8 @@
       const cnt = it.opts.map((_, oi) => rows.filter(r => r[qi] === oi).length);
       const tot = cnt.reduce((a, b) => a + b, 0);
       const rate = tot ? Math.round(cnt[it.ans] / tot * 100) : 0;
-      return `<div class="q"><div class="qn">第${qi + 1}問 <span class="rate">正答率 ${rate}%</span></div>
-        <div class="qt">${esc(it.q)}</div>
+      return `<div class="q"><div class="qn">第${qi + 1}問<span class="qtag">${esc(it.tag)}</span> <span class="rate">正答率 ${rate}%</span></div>
+        <div class="qt">${esc(it.q)}</div>${K.extra(it, esc)}
         ${it.opts.map((o, oi) => {
           const p = tot ? Math.round(cnt[oi] / tot * 100) : 0;
           return `<div class="row ${oi === it.ans ? 'right' : ''}">

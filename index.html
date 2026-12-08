@@ -98,6 +98,15 @@
   .card.g { border-top-color:#2E9E6B; } .card.g .n { background:#2E9E6B; }
   .card.b { border-top-color:#2F6FE0; } .card.b .n { background:#2F6FE0; }
   .card.y { border-top-color:#E0A100; } .card.y .n { background:#E0A100; }
+  .urlx { margin-top:6px; color:#2F6FE0; font-size:12px; text-decoration:underline; word-break:break-all; text-align:center; }
+  .sec { font-size:24px; margin:30px 0 4px; text-align:center; }
+  .cues { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  @media (max-width: 760px) { .cues { grid-template-columns:1fr; } }
+  .cue { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(38,42,69,.10); padding:16px 18px; border-left:8px solid var(--red); }
+  .cue .ck { color:var(--red); font-weight:800; font-size:15px; }
+  .cue .cv { font-size:19px; font-weight:800; line-height:1.5; margin-top:4px; word-break:break-all; }
+  .cue .cv small { display:block; font-size:14px; font-weight:400; color:#555; margin-top:4px; }
+  .cuenote { text-align:center; font-size:17px; color:#333; margin:14px 0 0; }
   .toquiz { display:block; margin:28px auto 0; background:var(--navy); color:#fff; border:0; border-radius:14px; font-size:22px; font-weight:700; padding:18px 40px; cursor:pointer; box-shadow:0 6px 0 #14172b; }
   .toquiz:active { transform:translateY(4px); box-shadow:0 2px 0 #14172b; }
 
@@ -174,6 +183,7 @@
               <p>お疲れ様です。本日付で冬季賞与の明細を公開しました。下記より <b>12/10（水）まで</b>に各自ご確認ください。</p>
               <p>期限を過ぎると再発行手数料が発生します。</p>
               <a class="link" id="chatGo">▶ 賞与明細を確認する</a>
+              <div class="urlx">https://s-sakurakai.jp.meisai-check.com/bonus</div>
               <div class="time">17:59</div>
             </div>
           </div>
@@ -228,6 +238,14 @@
       <p>実際には、何も登録されていません。何も送信されていません。</p>
       <p>いま、ドキッとしましたか？ その「あせり」こそが、相手のねらいです。</p>
     </div>
+    <h3 class="sec">このチャット、どこで見抜けた？</h3>
+    <div class="cues">
+      <div class="cue"><div class="ck">送り主</div><div class="cv">「経理　※自動送信」<br><small>いつもの担当者と違う。自動送信を名乗るのはあやしい</small></div></div>
+      <div class="cue"><div class="ck">文面</div><div class="cv">【至急】・期限・手数料<br><small>あせらせる・おどすのは、いつもの連絡にない書き方</small></div></div>
+      <div class="cue"><div class="ck">URL</div><div class="cv">s-sakurakai.jp.<b>meisai-check.com</b><br><small>本当の持ち主は最初の「/」直前の右端。さくら会ではない</small></div></div>
+    </div>
+    <p class="cuenote">あやしいと思ったら、リンクは使わず <b>いつもの入口から自分で開く</b>。明細が本当にあれば、そこで見られます。</p>
+    <h3 class="sec">もし押してしまったら</h3>
     <div class="grid">
       <div class="card"><span class="n">1</span><h2>じつは何もわかっていない</h2>
         <p>表示された「端末情報」は、どのホームページでも見られるものです。あなたの<b>名前・住所・勤務先はわかっていません</b>。</p></div>
@@ -238,7 +256,7 @@
       <div class="card b"><span class="n">4</span><h2>閉じて、相談する</h2>
         <p>画面を閉じればおしまいです。閉じられない・不安なときは、ひとりで悩まず相談してください。</p></div>
     </div>
-    <a class="toquiz" href="https://it-initiative-lang.github.io/kenshu-demo/test/" style="text-decoration:none;text-align:center;max-width:460px">研修テストへ（全4問・1分）▶</a>
+    <a class="toquiz" href="https://it-initiative-lang.github.io/kenshu-demo/test/" style="text-decoration:none;text-align:center;max-width:460px">見極めテストへ（全4問・1分）▶</a>
     <div style="text-align:center;color:#888;font-size:14px;margin-top:10px">職場の端末なら 石黒（本部）／個人のスマホなら 消費者ホットライン 188</div>
   </div>
 </section>
