@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="情報セキュリティ研修用の体験ページです。何も登録・送信されません。">
+<title>冬のボーナス診断</title>
+<style>
+  :root { --pink:#D95D84; --navy:#262A45; --red:#C8102E; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: "BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Yu Gothic UI",sans-serif; }
+  body { background:#FFF6F0; color:var(--navy); overflow-x:hidden; }
+  .stage { display:none; min-height:100vh; }
+  .stage.on { display:block; }
+  .demo { position:fixed; right:10px; bottom:6px; font-size:11px; color:rgba(120,120,120,.55); z-index:99; pointer-events:none; }
+
+  /* ---- 0: 釣りページ ---- */
+  #s0 { background: radial-gradient(circle at 30% 20%, #FFE3EC 0, #FFF6F0 55%); }
+  .lure { max-width:720px; margin:0 auto; padding:56px 20px; text-align:center; }
+  .tag { display:inline-block; background:var(--pink); color:#fff; padding:6px 16px; border-radius:99px; font-weight:700; font-size:15px; }
+  .lure h1 { font-size:44px; margin:22px 0 8px; line-height:1.25; }
+  .lure p { font-size:19px; color:#555; margin:6px 0; }
+  .gift { font-size:110px; margin:18px 0 6px; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(-4deg);} }
+  .cta { margin-top:22px; font-size:26px; font-weight:700; color:#fff; background:linear-gradient(180deg,#F07AA0,#D95D84);
+         border:0; border-radius:18px; padding:20px 46px; cursor:pointer; box-shadow:0 8px 0 #A93E62, 0 14px 30px rgba(217,93,132,.35); }
+  .cta:active { transform: translateY(6px); box-shadow:0 2px 0 #A93E62; }
+  .small { font-size:13px; color:#999; margin-top:18px; }
+  .stars { color:#F2B33D; font-size:22px; letter-spacing:3px; }
+
+  /* ---- 1: 読み込み ---- */
+  #s1 { background:#fff; display:none; align-items:center; justify-content:center; flex-direction:column; }
+  #s1.on { display:flex; }
+  .spin { width:64px; height:64px; border:7px solid #eee; border-top-color:var(--pink); border-radius:50%; animation:sp 0.8s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg);} }
+  #s1 p { font-size:20px; color:#666; margin-top:18px; }
+
+  /* ---- 2: 請求画面 ---- */
+  #s2 { background:#0b0b0b; color:#fff; }
+  #s2.on { animation: flash 0.35s steps(2) 6; }
+  @keyframes flash { 50% { background:#7a0000; } }
+  .shake { animation: shake .45s linear 3; }
+  @keyframes shake { 20%{transform:translate(-8px,3px)} 40%{transform:translate(8px,-3px)} 60%{transform:translate(-6px,2px)} 80%{transform:translate(6px,-2px)} }
+  .bar { background:var(--red); padding:14px 20px; text-align:center; font-weight:700; font-size:22px; letter-spacing:2px; }
+  .wrap { max-width:900px; margin:0 auto; padding:26px 20px 60px; }
+  .big { font-size:40px; font-weight:800; text-align:center; margin:16px 0 4px; }
+  .sub { text-align:center; color:#ddd; font-size:18px; }
+  .money { margin:24px auto; max-width:560px; border:3px solid var(--red); border-radius:12px; padding:18px; text-align:center; background:#1a0000; }
+  .money .y { font-size:64px; font-weight:800; color:#ff3b3b; }
+  .money .lbl { color:#ffb3b3; font-size:16px; }
+  .timer { font-size:34px; font-weight:800; color:#ffd400; font-variant-numeric: tabular-nums; }
+  table.dev { width:100%; max-width:640px; margin:14px auto; border-collapse:collapse; font-size:16px; }
+  table.dev th, table.dev td { border:1px solid #444; padding:6px 12px; text-align:left; }
+  table.dev th { width:38%; color:#ffb3b3; background:#160000; font-weight:700; }
+  table.dev td { color:#fff; font-family: Consolas, "BIZ UDGothic", monospace; }
+  .rec { color:#ff3b3b; font-weight:700; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  .warn { max-width:720px; margin:16px auto; color:#ccc; font-size:15px; line-height:1.8; }
+  .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:22px; }
+  .btns button { font-size:18px; padding:14px 22px; border-radius:8px; cursor:pointer; font-weight:700; }
+  .pay { background:#ffd400; color:#000; border:0; }
+  .quit { background:transparent; color:#aaa; border:1px solid #666; }
+  .pop { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:50; }
+  .pop.on { display:flex; }
+  .pop .box { background:#fff; color:#111; max-width:480px; width:90%; border-radius:12px; padding:24px; border-top:8px solid var(--red); }
+  .pop h3 { margin:0 0 10px; color:var(--red); font-size:22px; }
+  .pop p { font-size:17px; line-height:1.7; margin:6px 0; }
+  .pop button { margin-top:14px; width:100%; font-size:17px; padding:12px; border:0; border-radius:8px; background:var(--navy); color:#fff; cursor:pointer; }
+
+  /* ---- 3: 種明かし ---- */
+  #s3 { background:#FFF6F0; }
+  .reveal { max-width:980px; margin:0 auto; padding:40px 20px 60px; }
+  .ok { text-align:center; }
+  .ok .mark { font-size:84px; }
+  .ok h1 { font-size:40px; margin:6px 0; }
+  .ok p { font-size:20px; color:#555; margin:4px 0; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:28px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .reveal { max-width:1200px !important; }
+  .card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 6px 18px rgba(38,42,69,.10); border-top:8px solid var(--pink); }
+  .card .n { display:inline-block; width:36px; height:36px; line-height:36px; text-align:center; border-radius:50%; background:var(--pink); color:#fff; font-weight:800; }
+  .card h2 { font-size:22px; margin:10px 0 8px; }
+  .card p { font-size:17px; line-height:1.7; margin:0; color:#333; }
+  .card.g { border-top-color:#2E9E6B; } .card.g .n { background:#2E9E6B; }
+  .card.b { border-top-color:#2F6FE0; } .card.b .n { background:#2F6FE0; }
+  .card.y { border-top-color:#E0A100; } .card.y .n { background:#E0A100; }
+  .callbox { margin-top:24px; background:var(--navy); color:#fff; border-radius:16px; padding:20px 24px; display:flex; gap:28px; flex-wrap:wrap; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .callbox span { color:#FFB3C8; font-size:16px; display:block; font-weight:400; }
+  /* ---- スマホ ---- */
+  @media (max-width: 600px) {
+    .lure { padding:36px 16px; }
+    .lure h1 { font-size:34px; }
+    .lure p { font-size:16px; }
+    .gift { font-size:84px; }
+    .cta { font-size:22px; padding:18px 30px; width:100%; }
+    .bar { font-size:17px; letter-spacing:0; padding:12px 10px; }
+    .wrap { padding:18px 12px 70px; }
+    .big { font-size:27px; }
+    .sub { font-size:14px; }
+    .money { margin:16px auto; padding:12px; }
+    .money .y { font-size:48px; }
+    .timer { font-size:28px; }
+    table.dev { font-size:13px; }
+    table.dev th, table.dev td { padding:6px 8px; }
+    .warn { font-size:13px; }
+    .btns { flex-direction:column; }
+    .btns button { width:100%; font-size:16px; }
+    .reveal { padding:28px 14px 60px; }
+    .ok .mark { font-size:64px; }
+    .ok h1 { font-size:26px; }
+    .ok p { font-size:16px; }
+    .card h2 { font-size:19px; }
+    .card p { font-size:15px; }
+    .callbox { font-size:18px; gap:14px; flex-direction:column; text-align:center; }
+  }
+  .again { display:block; margin:24px auto 0; background:none; border:0; color:#999; font-size:14px; cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="demo">研修用デモ（何も送信されません）</div>
+
+<!-- 0: 釣りページ -->
+<section id="s0" class="stage on">
+  <div class="lure">
+    <span class="tag">医療スタッフ限定・期間限定</span>
+    <h1>冬のボーナス診断</h1>
+    <p style="font-size:clamp(17px,5vw,24px);font-weight:700;color:#262A45">30秒で、あなたの<br>「予想額」がわかる！</p>
+    <div class="stars">★★★★★</div>
+    <p>すでに <b>12,480人</b> が診断しました</p>
+    <div class="gift">🎁</div>
+    <p>診断した方には <b>カフェ券1,000円分</b> をプレゼント</p>
+    <button class="cta" id="go">無料で診断する ▶</button>
+    <div class="small">※登録不要・完全無料</div>
+  </div>
+</section>
+
+<!-- 1: 読み込み -->
+<section id="s1" class="stage">
+  <div class="spin"></div>
+  <p>診断中…</p>
+</section>
+
+<!-- 2: 請求画面 -->
+<section id="s2" class="stage">
+  <div class="bar">⚠ 会員登録が完了しました ⚠</div>
+  <div class="wrap">
+    <div class="big">ご登録ありがとうございます</div>
+    <div class="sub">有料会員サービスへのお申し込みを受け付けました（会員ID：<b id="mid"></b>）</div>
+    <div class="money">
+      <div class="lbl">ご利用料金（入会金・年会費）</div>
+      <div class="y">98,000円</div>
+      <div class="lbl">お支払い期限まで残り</div>
+      <div class="timer" id="cd">71:59:59</div>
+    </div>
+    <div class="sub"><span class="rec">● REC</span>　お客様の端末情報を記録しました</div>
+    <table class="dev" id="dev"></table>
+    <div class="warn">
+      期限内にお支払いが確認できない場合、延滞料金が発生し、記録した端末情報をもとにご自宅・勤務先への請求手続きに移行します。<br>
+      誤ってご登録された方は、必ず下のボタンからご連絡ください。
+    </div>
+    <div class="btns">
+      <button class="pay" id="payBtn">お支払い方法を見る</button>
+      <button class="quit" id="quitBtn">誤って登録した方・退会はこちら</button>
+    </div>
+  </div>
+  <div class="pop" id="pop"><div class="box">
+    <h3 id="popT"></h3><div id="popB"></div>
+    <button id="popX">閉じる</button>
+  </div></div>
+</section>
+
+<!-- 3: 種明かし -->
+<section id="s3" class="stage">
+  <div class="reveal">
+    <div class="ok">
+      <div class="mark">😮‍💨</div>
+      <h1>これは研修用の体験ページです</h1>
+      <p>実際には、何も登録されていません。何も送信されていません。</p>
+      <p>いま、ドキッとしましたか？ その「あせり」こそが、相手のねらいです。</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="n">1</span><h2>じつは何もわかっていない</h2>
+        <p>表示された「端末情報」は、どのホームページでも見られるものです。あなたの<b>名前・住所・勤務先はわかっていません</b>。</p></div>
+      <div class="card g"><span class="n">2</span><h2>払わない</h2>
+        <p>ボタンを押しただけで、お金を払う約束をしたことにはなりません。<b>払う必要はありません</b>。</p></div>
+      <div class="card y"><span class="n">3</span><h2>連絡しない</h2>
+        <p>「退会はこちら」に電話やメールをすると、そこで初めて名前や番号を<b>自分から渡してしまいます</b>。</p></div>
+      <div class="card b"><span class="n">4</span><h2>閉じて、相談する</h2>
+        <p>画面を閉じればおしまいです。閉じられない・不安なときは、ひとりで悩まず相談してください。</p></div>
+    </div>
+    <div class="callbox">
+      <div><span>職場のパソコン・スマホで起きたら</span>石黒（本部）</div>
+      <div><span>個人のスマホで困ったら</span>消費者ホットライン 188</div>
+    </div>
+    <button class="again" id="again">最初からもう一度</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const show = (id) => {
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('on'));
+    $(id).classList.add('on');
+    window.scrollTo(0, 0);
+  };
+  let audio = null, alarmTimer = null, cdTimer = null, revealTimer = null, quitCount = 0;
+
+  function beep(freq, dur, when) {
+    if (!audio) return;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'square'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, audio.currentTime + when);
+    g.gain.exponentialRampToValueAtTime(0.18, audio.currentTime + when + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + when + dur);
+    o.connect(g); g.connect(audio.destination);
+    o.start(audio.currentTime + when); o.stop(audio.currentTime + when + dur + 0.05);
+  }
+  function alarm() {
+    for (let i = 0; i < 4; i++) { beep(960, 0.18, i * 0.4); beep(720, 0.18, i * 0.4 + 0.2); }
+    try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) {}  // Android はブルブル
+  }
+  function stopAll() {
+    clearInterval(alarmTimer); clearInterval(cdTimer); clearTimeout(revealTimer);
+  }
+
+  function osName(ua) {
+    if (/Windows NT 10/.test(ua)) return 'Windows 10 / 11';
+    if (/Windows/.test(ua)) return 'Windows';
+    if (/iPhone/.test(ua)) return 'iPhone (iOS)';
+    if (/iPad/.test(ua)) return 'iPad';
+    if (/Android/.test(ua)) return 'Android';
+    if (/Mac OS X/.test(ua)) return 'Mac';
+    return '不明';
+  }
+  function browserName(ua) {
+    if (/Edg\//.test(ua)) return 'Microsoft Edge';
+    if (/Chrome\//.test(ua)) return 'Google Chrome';
+    if (/Safari\//.test(ua)) return 'Safari';
+    if (/Firefox\//.test(ua)) return 'Firefox';
+    return 'ブラウザ';
+  }
+  async function fillDevice() {
+    const ua = navigator.userAgent;
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const t = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    const rows = [
+      ['登録日時', t],
+      ['ご利用端末', osName(ua)],
+      ['ブラウザ', browserName(ua)],
+      ['画面サイズ', `${screen.width} × ${screen.height}`],
+      ['接続地域', (tz === 'Asia/Tokyo' || now.getTimezoneOffset() === -540) ? '日本国内' : tz],
+      ['言語設定', navigator.language || ''],
+      ['IPアドレス', '███.███.██.███（記録済み）'],
+    ];
+    try {
+      if (navigator.getBattery) {
+        const b = await navigator.getBattery();
+        rows.splice(4, 0, ['バッテリー残量', Math.round(b.level * 100) + '%' + (b.charging ? '（充電中）' : '')]);
+      }
+    } catch (e) {}
+    $('dev').innerHTML = rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+    $('mid').textContent = 'SK-' + Math.floor(100000 + Math.random() * 900000);
+  }
+  function startCountdown() {
+    let left = 72 * 3600 - 1;
+    cdTimer = setInterval(() => {
+      left -= 1;
+      const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+      $('cd').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }, 1000);
+  }
+  function popup(t, html) {
+    $('popT').textContent = t; $('popB').innerHTML = html; $('pop').classList.add('on');
+    alarm();
+  }
+
+  $('go').addEventListener('click', async () => {
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (e) {}
+    show('s1');
+    await fillDevice();
+    setTimeout(() => {
+      show('s2');
+      document.body.classList.add('shake');
+      setTimeout(() => document.body.classList.remove('shake'), 1500);
+      alarm();
+      alarmTimer = setInterval(alarm, 6000);
+      startCountdown();
+      // 自動で種明かし：スマホは25秒（怖いまま閉じられないように）、パソコン（研修の投影）は90秒
+      const touch = matchMedia('(pointer: coarse)').matches;
+      revealTimer = setTimeout(reveal, touch ? 25000 : 90000);
+    }, 2200);
+  });
+  $('payBtn').addEventListener('click', () => popup('お支払い方法',
+    '<p>コンビニでギフトカードを購入し、裏面の番号をお問い合わせ窓口へお伝えください。</p>' +
+    '<p>お問い合わせ窓口：<b>0X0-XXXX-XXXX</b>（研修用の架空の番号）</p>'));
+  $('quitBtn').addEventListener('click', () => {
+    quitCount += 1;
+    if (quitCount >= 2) { reveal(); return; }
+    popup('退会手続きについて',
+      '<p>退会には<b>お電話での本人確認</b>が必要です。</p>' +
+      '<p>お名前・ご住所・電話番号をお伝えください。退会手数料 <b>5,000円</b> が別途かかります。</p>');
+  });
+  $('popX').addEventListener('click', () => $('pop').classList.remove('on'));
+
+  function reveal() {
+    stopAll();
+    $('pop').classList.remove('on');
+    show('s3');
+  }
+  $('again').addEventListener('click', () => {
+    stopAll(); quitCount = 0;
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    show('s0');
+  });
+  // 講師用：R キーでいつでも種明かし
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'r' || e.key === 'R') && !$('s3').classList.contains('on') && !$('s0').classList.contains('on')) reveal();
+  });
+})();
+</script>
+</body>
+</html>
